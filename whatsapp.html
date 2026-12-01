@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>TİMS Gayrimenkul · WhatsApp Yapay Zekâ Asistanı — Canlı Demo</title>
+<meta property="og:title" content="TİMS Gayrimenkul için WhatsApp Yapay Zekâ Asistanı — Canlı Demo">
+<meta property="og:description" content="Müşterileriniz WhatsApp'tan yazar, yapay zekâ boş saati bulur, randevuyu takviminize kaydeder. Deneyin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#2b2520;--teal:#9a5530;--teal2:#bf6f42;--mint:#f4ede3;--ink:#15303b;--muted:#5d727a;--line:#dfe8e9;
+  --wa:#25D366;--wahead:#075E54;--wabg:#efeae2;--me:#d9fdd3;--blue:#027eb5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f5f8f8;line-height:1.5}
+button{font:inherit;cursor:pointer}
+
+/* ---------- üst bölüm ---------- */
+.top{background:linear-gradient(135deg,#1d1915 0%,#2b2520 55%,#8a5a35 100%);color:#fff;padding:26px 22px 90px}
+.top-in{max-width:1220px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;opacity:.9}
+.brand i{background:rgba(255,255,255,.14);padding:5px 11px;border-radius:999px;font-style:normal;font-size:12.5px}
+.top h1{font-size:clamp(25px,3.4vw,40px);line-height:1.15;letter-spacing:-.8px;margin:16px 0 10px;max-width:860px}
+.top h1 em{font-style:normal;color:#eab28d}
+.top p{color:#bcd6da;max-width:760px;font-size:16.5px}
+.vals{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.vals span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);padding:8px 13px;border-radius:12px;font-size:13.5px;font-weight:600}
+
+/* ---------- sahne ---------- */
+.stage{max-width:1220px;margin:-64px auto 0;padding:0 18px 40px;display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start}
+.stage>*,.panel>*{min-width:0}
+.label{font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#fff;margin:0 0 10px 6px}
+.label.dark{color:var(--muted)}
+
+/* telefon */
+.phone{background:#111;border-radius:44px;padding:11px;box-shadow:0 30px 70px rgba(13,44,58,.35)}
+.screen{border-radius:34px;overflow:hidden;height:min(760px,calc(100vh - 60px));min-height:560px;display:flex;flex-direction:column;background:var(--wabg)}
+.status{background:var(--wahead);color:#fff;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;padding:9px 22px 2px}
+.wa-head{background:var(--wahead);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px 10px}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 38px}
+.wa-head b{display:block;font-size:15.5px;line-height:1.2}
+.wa-head small{font-size:12px;opacity:.85}
+.wa-head .ic{margin-left:auto;display:flex;gap:18px;opacity:.9}
+.chat{flex:1;overflow-y:auto;padding:12px 10px 6px;background:var(--wabg) radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:18px 18px;scroll-behavior:smooth}
+.day{margin:4px auto 10px;background:#fff;border-radius:8px;font-size:12px;color:#54656f;padding:4px 10px;width:max-content;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.enc{margin:0 auto 12px;background:#ffeecd;color:#54656f;font-size:12px;border-radius:8px;padding:7px 10px;text-align:center;max-width:92%}
+.m{max-width:86%;padding:7px 10px 5px;border-radius:9px;font-size:14.4px;line-height:1.42;margin-bottom:6px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .16s ease}
+.m time{float:right;font-size:10.5px;color:#7b8b8f;margin:6px 0 -3px 10px}
+.m.in{background:#fff;border-top-left-radius:2px}
+.m.out{background:var(--me);margin-left:auto;border-top-right-radius:2px}
+.m.out time::after{content:" ✓✓";color:#53bdeb}
+.btns{display:flex;flex-direction:column;gap:5px;margin:-2px 0 8px;max-width:86%}
+.btns button{background:#fff;border:0;border-radius:9px;padding:9px;font-size:14px;font-weight:600;color:var(--blue);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.btns button:disabled{color:#a4b4ba;cursor:default}
+.typing{display:inline-flex;gap:4px;background:#fff;padding:12px 14px;border-radius:9px;margin-bottom:6px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa9ae;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 8px 2px;background:var(--wabg);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;background:#fff;border:1px solid #d6e3e0;color:#0b6b5c;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px}
+.bar{display:flex;gap:7px;padding:7px 8px 10px;background:var(--wabg);align-items:center}
+.bar input{flex:1;border:0;border-radius:24px;padding:12px 16px;font:inherit;font-size:15px;outline:none;background:#fff}
+.send{width:46px;height:46px;border-radius:50%;border:0;background:#00a884;display:grid;place-items:center;flex:0 0 46px}
+.mode{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* klinik paneli */
+.panel{display:grid;gap:18px}
+.card{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(13,44,58,.08);padding:22px}
+.card h3{font-size:17px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card .sub{font-size:13.5px;color:var(--muted);margin-top:3px}
+.notif-empty{border:2px dashed var(--line);border-radius:16px;padding:18px;color:var(--muted);font-size:14px;text-align:center;margin-top:14px}
+.notif{margin-top:14px;display:grid;gap:10px}
+.n{display:flex;gap:12px;background:#f2fbf6;border:1px solid #c9ecd6;border-radius:16px;padding:13px 14px;animation:slide .35s ease}
+.n.h{background:#fff8e6;border-color:#f3dc9c}
+.n .ni{width:38px;height:38px;border-radius:11px;background:var(--wa);display:grid;place-items:center;flex:0 0 38px;font-size:18px}
+.n.h .ni{background:#f5b82e}
+.n b{display:block;font-size:14.5px;color:var(--navy)}
+.n p{font-size:13.5px;color:#3d5560}
+.n small{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;background:#0d2c3a;color:#7ee7c9;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:1px}
+
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.days{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.days button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--muted);text-align:center;line-height:1.25}
+.days button b{display:block;font-size:16px;color:var(--navy)}
+.days button.on{border-color:var(--teal);background:var(--mint);color:var(--teal)}
+.days button.has{position:relative}
+.days button.has::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--wa)}
+.grid{margin-top:14px;display:grid;grid-template-columns:52px 1fr;font-size:13px;border-top:1px solid var(--line);position:relative}
+.grid .t{color:var(--muted);padding:0 6px;border-bottom:1px solid var(--line);height:34px;display:flex;align-items:center}
+.grid .c{border-bottom:1px solid var(--line);border-left:1px solid var(--line);height:34px;position:relative}
+.ev{position:absolute;left:4px;right:4px;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;overflow:hidden;z-index:2}
+.ev.busy{background:#eef2f3;color:#7c8f95;border:1px solid #e1e8ea}
+.ev.new{background:#d8f7e3;color:#0b5c35;border:1.5px solid #3ccf7a;box-shadow:0 4px 14px rgba(37,211,102,.25);animation:pulse 1.4s ease 2}
+.closed{padding:26px;text-align:center;color:var(--muted);font-size:14px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:#eef2f3;border:1px solid #dbe3e5}
+.legend span.g::before{background:#d8f7e3;border-color:#3ccf7a}
+
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.how div{background:var(--mint);border-radius:14px;padding:14px;font-size:13.5px;color:#36515b}
+.how b{display:block;color:var(--navy);font-size:14.5px;margin-bottom:3px}
+.entry{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.entry span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.wabtn{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#073b21;font-weight:800;border-radius:999px;padding:10px 16px;font-size:14px;margin-top:12px}
+
+.foot{max-width:1220px;margin:0 auto;padding:10px 22px 40px;font-size:12.5px;color:#7b8f95}
+
+.autos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.autos button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;transition:.2s}
+.autos button:hover{border-color:var(--teal2);background:#fffaf0;transform:translateY(-1px)}
+.autos b{display:block;font-size:14.5px;color:var(--navy)}
+.autos span{display:block;font-size:12.8px;color:var(--muted);margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--mint);border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}
+.stats b{display:block;font-size:22px;color:var(--navy)}
+.auto-sep{margin:10px auto;background:#e1f3fb;color:#1f5d7a;font-size:11.5px;font-weight:700;border-radius:8px;padding:4px 10px;width:max-content;max-width:95%;text-align:center}
+@media (max-width:560px){.autos{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+.sgrid{margin-top:14px;display:grid;font-size:12.5px;border-top:1px solid var(--line)}
+.sgrid .hd{font-weight:800;color:var(--navy);padding:8px 6px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-size:12px;text-align:center;background:var(--mint)}
+.sgrid .t{color:var(--muted);padding:0 6px;border-bottom:1px solid var(--line);height:30px;display:flex;align-items:center}
+.sgrid .c{border-bottom:1px solid var(--line);border-left:1px solid var(--line);height:30px;position:relative}
+.sgrid .ev{font-size:11.5px;padding:3px 6px;left:3px;right:3px}
+.photo-bub{width:62%;margin-left:auto;margin-bottom:6px;background:var(--me);padding:4px;border-radius:9px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.photo-bub div{height:190px;border-radius:7px;background:linear-gradient(140deg,#c9a27a,#5a4330);background-size:cover;background-position:center}
+.leads{margin-top:12px;display:grid;gap:8px}
+.lead{border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:13.3px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;animation:slide .35s ease}
+.lead .tp{grid-row:span 3;font-size:20px}
+.lead b{color:var(--navy);font-size:14px}
+.lead .pf{display:inline-block;background:#fff4dd;color:#8a5a00;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;margin-left:6px}
+.lead small{color:var(--muted)}
+.listing{max-width:86%;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 1px rgba(0,0,0,.08);margin-bottom:6px}
+.listing .im{height:120px;background:linear-gradient(140deg,#1f4a40,#5b4a2c);background-size:cover;background-position:center}
+.listing .tx{padding:8px 10px;font-size:13px}
+.listing .tx b{display:block;font-size:14px}
+.listing .tx a{color:#027eb5;font-size:12.5px}
+/* mobil sekmeler */
+.tabs{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes slide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.02)}}
+
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr;margin-top:-56px}
+  .phone-wrap{max-width:430px;width:100%;margin:0 auto}
+  .how{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .top{padding:18px 16px 70px}
+  .top p{font-size:15px}
+  .vals span{font-size:12.5px;padding:6px 10px}
+  .stage{padding:0 0 30px;margin-top:-50px;gap:0}
+  .tabs{display:flex;position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);margin:0}
+  .tabs button{flex:1;border:0;background:none;padding:13px 6px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;position:relative}
+  .tabs button.on{color:var(--teal);border-color:var(--teal)}
+  .tabs .badge{display:none;background:#ff3b30;color:#fff;font-size:11px;border-radius:999px;padding:1px 6px;margin-left:5px}
+  .tabs .badge.show{display:inline}
+  .label{display:none}
+  .phone{border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{border-radius:0;height:calc(100svh - 50px);min-height:480px}
+  .status{display:none}
+  .panel{padding:14px}
+  body.v-chat .panel{display:none}
+  body.v-panel .phone-wrap{display:none}
+}
+</style>
+</head>
+<body class="v-chat">
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><a href="/" style="color:#eab28d;text-decoration:none">← Web sitesine dön</a> · <a href="/neden" style="color:#eab28d;text-decoration:none">Ofisinize ne kazandırır?</a> · TİMS Gayrimenkul için hazırlandı <i>Canlı demo</i></div>
+    <h1>Villa, arsa ya da yatırım: müşteri <em>WhatsApp'tan yazsın,</em> gerisini yapay zekâ halletsin.</h1>
+    <p>Asistan müşterinin ne istediğini anlar, talebini kaydeder, ilanlarınızı paylaşır; villa gösterimi, arsa gezisi, yatırım görüşmesi ya da ücretsiz değerleme randevusunu danışmanın takvimine yazar. Size anında bildirim gelir. Aşağıdan müşteri gibi yazarak deneyin.</p>
+    <div class="vals">
+      <span>🕐 7/24, ofis kapalıyken de</span><span>📋 Her talep kayıt altında</span><span>🌾 Arsa &amp; yatırım talepleri</span><span>🏷️ Mülk sahibi = yeni portföy</span>
+      <span>🔔 Yeni ilan eşleşme mesajı</span><span>⏰ Gösterim hatırlatma + takip</span><span>🛡️ Kaparo dolandırıcılığına karşı uyarı</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="on" data-v="chat" onclick="view('chat')">📱 Müşteri (WhatsApp)</button>
+  <button data-v="panel" onclick="view('panel')">🏢 Ofis ekranı <span class="badge" id="tabBadge">0</span></button>
+</nav>
+
+<main class="stage">
+  <div class="phone-wrap">
+    <div class="label">Müşterinin telefonu · WhatsApp</div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span id="clock">13:10</span><span>●●● 5G ▮</span></div>
+      <div class="wa-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+        <div class="av" style="background:#bf6f42"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2b2520" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+        <div><b>TİMS Gayrimenkul</b><small id="sub">çevrimiçi</small></div>
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+      </div>
+      <div class="chat" id="chat">
+        <div class="day">BUGÜN</div>
+        <div class="enc">🔒 Demo · Gerçekte bu konuşma müşterinin kendi WhatsApp uygulamasında, ofisin numarasıyla geçer.</div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <form class="bar" id="bar">
+        <input id="inp" placeholder="Mesaj yazın…" autocomplete="off" maxlength="500">
+        <button class="send" aria-label="Gönder"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button>
+      </form>
+    </div></div>
+    <div class="mode" id="mode">Bağlanıyor…</div>
+  </div>
+
+  <div class="panel">
+    <div class="label">Ofis ekranı · sizin göreceğiniz</div>
+
+    <div class="card">
+      <h3>🔔 Telefonunuza gelen bildirimler</h3>
+      <div class="sub">Yeni talep, randevu, teklif ya da "danışmanla görüşmek istiyorum" mesajlarında anında haber.</div>
+      <div class="notif" id="notif"><div class="notif-empty">Henüz bildirim yok. Soldaki WhatsApp ekranından bir talep oluşturun 👈</div></div>
+    </div>
+
+    <div class="card">
+      <h3>📋 Müşteri talepleri</h3>
+      <div class="sub">Asistanın topladığı her talep burada (canlıda Google Sheets'e de düşer). Mülk sahipleri "portföy" olarak işaretlenir.</div>
+      <div class="leads" id="leads"><div class="notif-empty">Henüz talep yok.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="cal-head">
+        <div><h3>📅 Danışman takvimleri</h3><div class="sub">Asistan sadece boş saatleri önerir; telefonla aldığınız randevuları da görür.</div></div>
+        <div class="legend"><span>Dolu</span><span class="g">WhatsApp asistanı</span></div>
+      </div>
+      <div class="days" id="days"></div>
+      <div id="grid"></div>
+    </div>
+
+    <div class="card">
+      <h3>✨ Size ekstra müşteri ve portföy kazandıran otomasyonlar</h3>
+      <div class="sub">Butonlara basın, müşterinin telefonuna giden mesajı soldaki ekranda görün.</div>
+      <div class="autos">
+        <button onclick="simMatch()"><b>🔔 Yeni arsa / ilan eşleşmesi</b><span>Kriterlere uyan yeni bir arsa ya da ilan girdiğinizde, bekleyen müşterilere otomatik haber gider.</span></button>
+        <button onclick="simReminder()"><b>⏰ Gösterim hatırlatma + iptal</b><span>1 gün önce hatırlatma; gelemeyecek müşterinin saati boşalır, başka alıcıya açılır.</span></button>
+        <button onclick="simFollow()"><b>💬 Gösterim sonrası takip</b><span>"Evi nasıl buldunuz?" İlgilenen müşteri anında "sıcak alıcı" olarak size düşer.</span></button>
+        <button onclick="simRent()"><b>📄 Kira yenileme hatırlatması</b><span>Kontrat bitimine 60 gün kala ev sahibine mesaj: yeniden kiralama ya da satış danışmanlığı.</span></button>
+        <button onclick="simScreenshot()"><b>📸 İlan ekran görüntüsü</b><span>Müşteri ilanın ekran görüntüsünü atar; asistan okur, gösterim randevusu önerir.</span></button>
+        <button onclick="simIntl()"><b>🌍 Yabancı müşteri</b><span>Yabancı müşterilere İngilizce yazışma ve villa gösterimi.</span></button>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</main>
+
+<div class="foot">Bu sayfa TİMS Gayrimenkul yönetimine sunulmak üzere hazırlanmış bir tanıtım demosudur. Takvimdeki dolu saatler ve örnek ilanlar temsilidir; burada oluşturulan talepler ve randevular gerçek değildir, kimseye mesaj gönderilmez.</div>
+
+<script>
+/* ================= ayarlar (lib/config.js ile aynı) ================= */
+const HOURS={0:[9,19],1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,19]};
+const STEP=30, LEAD=90;
+const STAFF=[{id:"osman",name:"Osman Bey",short:"Osman Bey",services:"*"},{id:"ekip",name:"Saha Danışmanı",short:"Saha ekibi",services:["gosterim","ofis"]}];
+const TYPES={gosterim:{id:"gosterim",name:"Villa / daire gösterme",dur:60},arsa:{id:"arsa",name:"Arsa / arazi gezisi",dur:90},yatirim:{id:"yatirim",name:"Yatırım görüşmesi (ofiste)",dur:45},degerleme:{id:"degerleme",name:"Ücretsiz değerleme",dur:60},ofis:{id:"ofis",name:"Ofiste görüşme",dur:30}};
+const LIST_URL="https://timsgayrimenkul.sahibinden.com/"; // canlıda ofisin mağaza linki
+const REGIONS=["İncek","Kızılçaşar","Hacılar","Tulumtaş","Farketmez"];
+const DAY=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"], DS=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+const MON=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+
+/* ================= zaman ================= */
+function nowIst(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return new Date(Date.UTC(g("year"),g("month")-1,g("day"),g("hour")%24,g("minute")))}
+const ymd=d=>d.toISOString().slice(0,10), dow=s=>new Date(s+"T00:00:00Z").getUTCDay();
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(Math.round(m%60)).padStart(2,"0"), toMin=s=>{const[a,b]=s.split(":").map(Number);return a*60+b};
+const addDays=(s,i)=>ymd(new Date(new Date(s+"T00:00:00Z").getTime()+i*864e5));
+const nowMin=()=>{const n=nowIst();return n.getUTCHours()*60+n.getUTCMinutes()};
+function dayLabel(s){const d=new Date(s+"T00:00:00Z"),diff=Math.round((d-new Date(ymd(nowIst())+"T00:00:00Z"))/864e5);return `${diff===0?"Bugün":diff===1?"Yarın":DAY[d.getUTCDay()]}, ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`}
+const clockNow=()=>hm(nowMin());
+
+/* ================= demo takvim (lib/demo-calendar.js ile aynı) ================= */
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+function seedBusyHours(s,st){const h=HOURS[dow(s)];if(!h)return[];const o=[];for(let x=h[0];x<h[1];x++)if(fnv(s+"-"+st+"-"+x)%100<40)o.push(x);return o}
+const bookings=[];
+function busyMin(s,st){const b=seedBusyHours(s,st).map(x=>[x*60,x*60+60]);bookings.filter(k=>k.tarih===s&&k.uzman===st).forEach(k=>b.push([toMin(k.saat),toMin(k.saat)+k.sure_dk]));return b}
+function freeSlots(s,dur,st){const h=HOURS[dow(s)];if(!h)return[];const today=s===ymd(nowIst()),early=nowMin()+LEAD,b=busyMin(s,st),o=[];
+  for(let m=h[0]*60;m+dur<=h[1]*60;m+=STEP){if(today&&m<early)continue;if(b.some(([a,e])=>m<e&&m+dur>a))continue;o.push(hm(m))}return o}
+function freeFor(s,t){const map=new Map();STAFF.filter(st=>st.services==="*"||st.services.includes(t.id)).forEach(st=>freeSlots(s,t.dur,st.id).forEach(h=>{if(!map.has(h))map.set(h,st)}));return [...map.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([saat,st])=>({saat,st}))}
+function openDays(n=6){const o=[];let s=ymd(nowIst());for(let i=0;i<20&&o.length<n;i++){const d=addDays(s,i);if(HOURS[dow(d)]&&(i>0||freeFor(d,TYPES.ofis).length))o.push(d)}return o}
+
+/* ================= sohbet ================= */
+const chat=document.getElementById("chat");
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const fmt=s=>esc(s).replace(/\*(.+?)\*/g,"<b>$1</b>").replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#027eb5">$1</a>');
+function down(){chat.scrollTop=chat.scrollHeight}
+function out(t){lock();const m=document.createElement("div");m.className="m out";m.innerHTML=fmt(t)+`<time>${clockNow()}</time>`;chat.appendChild(m);down()}
+function inc(t,btns){const m=document.createElement("div");m.className="m in";m.innerHTML=fmt(t)+`<time>${clockNow()}</time>`;chat.appendChild(m);
+  if(btns&&btns.length){const w=document.createElement("div");w.className="btns";btns.forEach(b=>{const x=document.createElement("button");x.textContent=b.l;x.onclick=()=>{out(b.l);b.go()};w.appendChild(x)});chat.appendChild(w)}down()}
+function lock(){chat.querySelectorAll(".btns button").forEach(b=>b.disabled=true)}
+let typingEl=null;
+function typing(on){const sub=document.getElementById("sub");if(on){if(typingEl)return;typingEl=document.createElement("div");typingEl.className="typing";typingEl.innerHTML="<i></i><i></i><i></i>";chat.appendChild(typingEl);sub.textContent="yazıyor…";down()}else{typingEl&&typingEl.remove();typingEl=null;sub.textContent="çevrimiçi"}}
+let q=Promise.resolve();
+function say(t,btns){q=q.then(()=>new Promise(r=>{typing(true);setTimeout(()=>{typing(false);inc(t,btns);r()},Math.min(1300,350+t.length*5))}))}
+function sep(t){q=q.then(()=>{const d=document.createElement("div");d.className="auto-sep";d.textContent=t;chat.appendChild(d);down()})}
+function card(title,sub,img){q=q.then(()=>{const w=document.createElement("div");w.className="listing";w.innerHTML=`<div class="im" style="background-image:url(https://unsplash.com/photos/${img}/download?w=500),linear-gradient(140deg,#1f4a40,#5b4a2c)"></div><div class="tx"><b>${title}</b>${sub}<br><a href="${LIST_URL}" target="_blank" rel="noopener">İlanı görüntüle →</a></div>`;chat.appendChild(w);down()})}
+
+/* ================= ofis paneli ================= */
+let selDay=null,nCount=0;
+const ST={talep:0,portfoy:0,randevu:0,mesaiDisi:0};
+function stats(){document.getElementById("stats").innerHTML=`<div><b>${ST.talep}</b>Talep</div><div><b>${ST.portfoy}</b>Portföy adayı</div><div><b>${ST.randevu}</b>Randevu</div><div><b>${ST.mesaiDisi}</b>Mesai dışı</div>`}
+function bump(){nCount++;const b=document.getElementById("tabBadge");if(!document.body.classList.contains("v-panel")){b.textContent=nCount;b.classList.add("show")}}
+function notify(kind,title,body,extra){const box=document.getElementById("notif");const e=box.querySelector(".notif-empty");if(e)e.remove();
+  const n=document.createElement("div");n.className="n"+(kind==="h"?" h":"");
+  n.innerHTML=`<div class="ni">${kind==="h"?"💬":kind==="l"?"📋":"✅"}</div><div><b>${title}${extra?`<span class="tag">${extra}</span>`:""}</b><p>${body}</p><small>${clockNow()} · WhatsApp asistanı</small></div>`;box.prepend(n);bump()}
+function isOpenNow(){const h=HOURS[dow(ymd(nowIst()))];return h&&nowMin()>=h[0]*60&&nowMin()<h[1]*60}
+function addLead(l){const box=document.getElementById("leads");const e=box.querySelector(".notif-empty");if(e)e.remove();
+  const owner=/satmak|kiraya/.test(l.tip);ST.talep++;if(owner)ST.portfoy++;stats();
+  const tl={satilik_ariyor:"Satılık arıyor",kiralik_ariyor:"Kiralık arıyor",arsa_ariyor:"Arsa arıyor",yatirim:"Yatırım",satmak_istiyor:"Satmak istiyor",kiraya_vermek_istiyor:"Kiraya vermek istiyor",diger:"Diğer"}[l.tip]||l.tip;
+  const d=document.createElement("div");d.className="lead";
+  d.innerHTML=`<span class="tp">${owner?"🏷️":/arsa|yatirim/.test(l.tip)?"🌾":"🔎"}</span><b>${esc(l.musteri_adi||"İsimsiz")} · ${tl}${owner?'<span class="pf">PORTFÖY</span>':""}</b><span>${esc([l.mulk_turu,l.oda,l.bolge,l.butce_veya_beklenti].filter(Boolean).join(" · "))}</span><small>${esc(l.detay||"")} · ${clockNow()}</small>`;box.prepend(d);
+  notify("l",owner?"Yeni portföy adayı":"Yeni müşteri talebi",esc([tl,l.oda,l.bolge,l.butce_veya_beklenti].filter(Boolean).join(" · ")),owner?"Portföy":(!isOpenNow()?"Mesai dışı":null))}
+function renderDays(){document.getElementById("days").innerHTML=openDays(7).map(d=>{const dd=new Date(d+"T00:00:00Z");const has=bookings.some(b=>b.tarih===d);
+  return `<button class="${d===selDay?"on":""} ${has?"has":""}" onclick="pick('${d}')">${DS[dd.getUTCDay()]}<b>${dd.getUTCDate()}</b></button>`}).join("")}
+function pick(d){selDay=d;renderDays();renderGrid()}
+function renderGrid(){const g=document.getElementById("grid"),h=HOURS[dow(selDay)];
+  if(!h){g.innerHTML='<div class="closed">Ofis kapalı · asistan yine de talep ve randevu alır</div>';return}
+  let html=`<div class="sgrid" style="grid-template-columns:52px repeat(${STAFF.length},1fr)"><div class="hd" style="border-left:0"></div>${STAFF.map(s=>`<div class="hd">${s.short}</div>`).join("")}`;
+  for(let m=h[0]*60;m<h[1]*60;m+=30){html+=`<div class="t">${m%60===0||m===h[0]*60?hm(m):""}</div>`+STAFF.map(s=>`<div class="c" data-s="${s.id}" data-m="${m}"></div>`).join("")}
+  g.innerHTML=html+"</div>";
+  const place=(st,start,dur,cls,txt)=>{const base=h[0]*60+Math.floor((start-h[0]*60)/30)*30;const cell=g.querySelector(`.c[data-s="${st}"][data-m="${base}"]`);if(!cell)return;const ev=document.createElement("div");ev.className="ev "+cls;
+    ev.style.top=((start-base)/30*30+2)+"px";ev.style.height=(dur/30*30-4)+"px";ev.innerHTML=txt;cell.appendChild(ev)};
+  STAFF.forEach(s=>{seedBusyHours(selDay,s.id).forEach(x=>place(s.id,x*60,60,"busy","Dolu"));
+    bookings.filter(b=>b.tarih===selDay&&b.uzman===s.id).forEach(b=>place(s.id,toMin(b.saat),b.sure_dk,"new",`🏠 ${esc(b.hasta_adi)} · ${esc(b.tedavi_adi)} · ${b.saat}`))});
+}
+function addBooking(b,tag){bookings.push(b);pick(b.tarih);ST.randevu++;const after=!isOpenNow();if(after)ST.mesaiDisi++;stats();
+  notify("b","Yeni randevu oluşturuldu",`👤 ${esc(b.hasta_adi)} · 🏠 ${esc(b.tedavi_adi)}<br>🤝 ${esc(b.uzman_adi||"")} · 📅 ${esc(b.gun||dayLabel(b.tarih))} · 🕐 ${b.saat}${b.not?`<br>📝 ${esc(b.not)}`:""}<br>Takvime eklendi, hatırlatma planlandı.`,tag||(after?"Ofis kapalıyken alındı":null))}
+function view(v){document.body.className="v-"+v;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="panel"){nCount=0;document.getElementById("tabBadge").classList.remove("show")}
+  const t=document.querySelector(".tabs");window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY,behavior:"instant"})}
+function toChat(){if(document.body.classList.contains("v-panel"))view("chat");document.getElementById("chips").style.display="none"}
+
+/* ================= yapay zekâ modu ================= */
+let AI=false;const history=[];let busy=false;
+async function sendAI(text){history.push({role:"user",content:text});busy=true;typing(true);
+  try{const r=await fetch("/api/demo-chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:history.slice(-30),bookings})});
+    if(!r.ok)throw new Error(r.status);const j=await r.json();typing(false);
+    history.push({role:"assistant",content:j.reply});inc(j.reply);
+    if(j.lead)addLead(j.lead);
+    if(j.booking)addBooking(j.booking);
+    if(j.handoff)notify("h","Müşteri danışmanla görüşmek istiyor",esc(j.handoff));
+  }catch(e){typing(false);history.pop();AI=false;setMode();say("(Yapay zekâ bağlantısı şu an kurulamadı; demo senaryo moduna geçti.)");scripted(text)}
+  busy=false}
+function trimHistory(){while(history.length>30)history.shift();while(history.length&&history[0].role!=="user")history.shift()}
+
+/* ================= senaryo modu ================= */
+let pending=null;const first=n=>String(n).split(" ")[0];
+const MAIN=()=>[{l:"🔎 Villa / ev arıyorum",go:buyStart},{l:"🌾 Arsa / yatırım arıyorum",go:landStart},{l:"🏷️ Mülkümü satmak / kiraya vermek istiyorum",go:ownStart},{l:"📍 Ofis adresi ve saatler",go:addr}];
+function greet(){say("Merhaba, TİMS Gayrimenkul'e hoş geldiniz 🏡\nBen ofisimizin WhatsApp asistanıyım. Size nasıl yardımcı olabilirim?",MAIN())}
+function buyStart(){say("Harika! Satılık mı, kiralık mı bakıyorsunuz?",[{l:"Satılık",go:()=>buyRoom({tip:"satilik_ariyor"})},{l:"Kiralık",go:()=>buyRoom({tip:"kiralik_ariyor"})}])}
+function buyRoom(L){say("Nasıl bir yer düşünüyorsunuz?",["Villa / müstakil","Daire 4+1","Daire 3+1","Daire 2+1"].map(o=>({l:o,go:()=>buyRegion({...L,oda:/Villa/.test(o)?"":o.replace("Daire ",""),mulk_turu:/Villa/.test(o)?"villa":"daire"})})))}
+function buyRegion(L){say("Hangi bölgeyi tercih edersiniz?",REGIONS.map(r=>({l:r,go:()=>buyBudget({...L,bolge:r})})))}
+function buyBudget(L){const o=L.tip==="satilik_ariyor"?["10 milyon ₺'ye kadar","10–20 milyon ₺","20–35 milyon ₺","35 milyon ₺ üzeri"]:["40.000 ₺'ye kadar","40–75.000 ₺","75–120.000 ₺","120.000 ₺ üzeri"];
+  say("Bütçeniz hangi aralıkta?",o.map(b=>({l:b,go:()=>buyName({...L,butce_veya_beklenti:b})})))}
+function buyName(L){say("Son olarak adınızı yazar mısınız? Talebinizi danışmanımıza ileteceğim.");pending=n=>buyDone({...L,musteri_adi:n})}
+function buyDone(L){q=q.then(()=>addLead(L));
+  say(`Teşekkürler ${first(L.musteri_adi)} 🙏 Talebiniz kaydedildi:\n*${L.oda} · ${L.bolge} · ${L.butce_veya_beklenti}*\n\nKriterlerinize yakın iki ilanımız 👇`);
+  card(`${L.oda} · ${L.bolge==="Farketmez"?"İncek":L.bolge} · Bahçeli`,"Havuz, geniş bahçe · site içi (örnek ilan)","URD4NdWyd60");
+  card(`${L.oda} · ${L.bolge==="Farketmez"?"Kızılçaşar":L.bolge} · Yeni proje`,"Doğa manzaralı, yeni bina (örnek ilan)","YBfU7TAS8sU");
+  say(`Tüm ilanlarımız: ${LIST_URL}\n\nBeğendiğiniz bir evi yerinde görmek ister misiniz?`,[{l:"📅 Yer gösterme randevusu al",go:()=>askDay(TYPES.gosterim,L.musteri_adi,`${L.oda} ${L.bolge} ilanları`)},{l:"Yeni ilan çıkınca haber verin",go:()=>say("Tamamdır ✅ Kriterlerinize uygun yeni bir ilan girdiğimizde size ilk biz haber vereceğiz.")}])}
+
+function landStart(){say("Harika 🌾 Ne tür bir arazi düşünüyorsunuz?",["İmarlı arsa","Villa arsası","Tarla / arazi","Hobi bahçesi"].map(o=>({l:o,go:()=>landGoal({tip:"arsa_ariyor",mulk_turu:o.toLocaleLowerCase("tr")})})))}
+function landGoal(L){say("Amacınız ne?",[{l:"Ev / villa yapmak",go:()=>landRegion({...L,detay:"Amaç: ev yapmak"})},{l:"Yatırım (uzun vade)",go:()=>landRegion({...L,tip:"yatirim",detay:"Amaç: uzun vadeli yatırım"})},{l:"Henüz karar vermedim",go:()=>landRegion({...L,detay:"Amaç: belirsiz"})}])}
+function landRegion(L){say("Hangi bölge?",REGIONS.concat(["Taşpınar"]).filter(r=>r!=="Farketmez").concat(["Farketmez"]).map(r=>({l:r,go:()=>landBudget({...L,bolge:r})})))}
+function landBudget(L){say("Bütçeniz hangi aralıkta?",["3 milyon ₺'ye kadar","3–8 milyon ₺","8–15 milyon ₺","15 milyon ₺ üzeri"].map(b=>({l:b,go:()=>{say("Adınızı yazar mısınız? Talebinizi Osman Bey'e ileteceğim.");pending=n=>landDone({...L,butce_veya_beklenti:b,musteri_adi:n})}})))}
+function landDone(L){q=q.then(()=>addLead(L));
+  say(`Teşekkürler ${first(L.musteri_adi)} 🙏 Talebiniz kaydedildi:\n*${L.mulk_turu} · ${L.bolge} · ${L.butce_veya_beklenti}*\n\nArsa alırken tapu kaydını, imar durumu belgesini ve e-İmar bilgisini mutlaka birlikte inceliyoruz. Kriterlerinize yakın bir örnek 👇`);
+  card(`${L.mulk_turu} · ${L.bolge==="Farketmez"?"Hacılar":L.bolge}`,"Yola cepheli, manzaralı (örnek ilan)","oslEEiXfpSk");
+  say("Nasıl devam edelim?",[{l:"🚙 Arsa gezisi ayarla",go:()=>askDay(TYPES.arsa,L.musteri_adi,`${L.mulk_turu} · ${L.bolge}`)},{l:"☕ Ofiste yatırım görüşmesi",go:()=>askDay(TYPES.yatirim,L.musteri_adi,`${L.mulk_turu} · ${L.bolge} · ${L.detay||""}`)},{l:"Yeni arsa çıkınca haber verin",go:()=>say("Tamamdır ✅ Kriterlerinize uygun yeni bir arsa portföyümüze girdiğinde size ilk biz haber vereceğiz.")}]);
+}
+function ownStart(){say("Memnuniyetle yardımcı oluruz 🙏 Satmak mı, kiraya vermek mi istiyorsunuz?",[{l:"Satmak",go:()=>ownType({tip:"satmak_istiyor"})},{l:"Kiraya vermek",go:()=>ownType({tip:"kiraya_vermek_istiyor"})}])}
+function ownType(L){say("Mülkünüz nasıl bir yer?",["Villa / müstakil","Daire 3+1","Daire 4+1","Arsa","Tarla / arazi"].map(o=>({l:o,go:()=>ownRegion({...L,mulk_turu:o.split(" ")[0].toLocaleLowerCase("tr"),oda:/Daire/.test(o)?o.split(" ")[1]:""})})))}
+function ownRegion(L){say("Hangi bölgede?",REGIONS.slice(0,4).concat(["Diğer"]).map(r=>({l:r,go:()=>ownName({...L,bolge:r})})))}
+function ownName(L){say("Adınızı ve varsa yaklaşık m² bilgisini yazar mısınız? (örn. Mehmet Kara, 450 m²)");pending=t=>{const m=t.match(/(\d{2,4})\s*m/i);ownDone({...L,musteri_adi:t.replace(/,?\s*\d{2,4}\s*m.*$/i,"").trim()||t,detay:m?`${m[1]} m²`:""})}}
+function ownDone(L){q=q.then(()=>addLead(L));
+  say(`Teşekkürler ${first(L.musteri_adi)} 🙏 Bilgilerinizi danışmanımıza ilettim.\n\nİlk adım *ücretsiz değerleme ziyareti*: danışmanımız evinizi yerinde görüp bölge verileriyle gerçekçi bir fiyat önerir.\n\nℹ️ 1 Şubat 2026'dan itibaren ilan için mülk sahibinden e-Devlet üzerinden yetki alınması gerekiyor; bu adımda da yardımcı oluyoruz.`,
+    [{l:"📅 Değerleme randevusu al",go:()=>askDay(TYPES.degerleme,L.musteri_adi,`${L.mulk_turu} ${L.oda} · ${L.bolge}${L.detay?" · "+L.detay:""}`)},{l:"Önce telefonla görüşelim",go:()=>{say("Danışmanımız mesai saatinde sizi arayacak 🙏");q=q.then(()=>notify("h","Mülk sahibi aranmak istiyor",`${esc(L.musteri_adi)} · ${esc(L.mulk_turu)} ${esc(L.oda)} · ${esc(L.bolge)}`,"Portföy"))}}])}
+function askDay(t,name,note){say(`*${t.name}* için hangi gün uygun?`,openDays(5).map(d=>({l:dayLabel(d),go:()=>askHour(t,d,name,note)})))}
+function askHour(t,d,name,note){const f=freeFor(d,t);if(!f.length){say(`${dayLabel(d)} dolu 😔 Başka bir gün seçelim:`,openDays(6).filter(x=>x!==d).slice(0,4).map(x=>({l:dayLabel(x),go:()=>askHour(t,x,name,note)})));return}
+  const step=Math.max(1,Math.floor(f.length/5));const pk=f.filter((_,i)=>i%step===0).slice(0,5);
+  say(`${dayLabel(d)} için danışmanlarımızın boş saatleri 👇`,pk.map(x=>({l:`${x.saat} · ${x.st.short}`,go:()=>conf(t,x.st,d,x.saat,name,note)})))}
+function conf(t,st,d,s,name,note){if(!name){say("Randevuyu kimin adına oluşturayım?");pending=n=>conf(t,st,d,s,n,note);return}
+  say(`Kontrol edelim:\n\n👤 *${name}*\n🏠 ${t.name}${note?`\n📝 ${note}`:""}\n🤝 ${st.name}\n📅 ${dayLabel(d)} · 🕐 ${s}\n\nOnaylıyor musunuz?`,[{l:"✅ Onaylıyorum",go:()=>book(t,st,d,s,name,note)},{l:"Başka bir saat",go:()=>askDay(t,name,note)}])}
+function book(t,st,d,s,name,note,tag){if(!freeSlots(d,t.dur,st.id).includes(s)){say("Bu saat az önce doldu 😔");return askHour(t,d,name,note)}
+  const b={hasta_adi:name,tedavi:t.id,tedavi_adi:t.name,uzman:st.id,uzman_adi:st.name,tarih:d,saat:s,sure_dk:t.dur,gun:dayLabel(d),not:note||""};
+  say(`Randevunuz oluşturuldu ✅\n\n📅 ${dayLabel(d)} · 🕐 ${s}\n🤝 ${st.name}\n${t.id==="degerleme"?"📍 Mülkünüzün adresinde (danışmanımız adresi teyit için arayacak)":(t.id==="gosterim"||t.id==="arsa")?"📍 Buluşma noktasını danışmanımız iletecek (konum paylaşılacak)":"📍 Ofisimiz: Kızılçaşar Mah. 4200. Cad. No:1/1, İncek"}\n\n1 gün önce buradan hatırlatma göndereceğiz.\n\n🛡️ Hatırlatma: Ofisimiz WhatsApp'tan kaparo ya da IBAN istemez.`,[{l:"Ana menü",go:()=>say("Başka nasıl yardımcı olabilirim?",MAIN())}]);
+  q=q.then(()=>addBooking(b,tag))}
+function addr(){say("📍 Kızılçaşar Mah. 4200. Cad. No:1/1 İç Kapı No:2, İncek, Gölbaşı\n\n🕐 Her gün 09:00–19:00\nOfisimize çaya bekleriz ☕ WhatsApp asistanımız 7/24 açık 🙂",[{l:"🔎 Villa / ev arıyorum",go:buyStart},{l:"🌾 Arsa / yatırım",go:landStart}])}
+function scripted(text){
+  if(pending){const p=pending;pending=null;return p(text.trim())}
+  const t=text.toLocaleLowerCase("tr");
+  if(/kaparo|kapora|iban|ödeme|odeme/.test(t))return say("🛡️ Kaparo ve ödemeler yalnızca ofisimizde, yazılı sözleşmeyle yapılır. WhatsApp üzerinden IBAN paylaşıp ödeme istemeyiz. Böyle bir mesaj alırsanız lütfen bizi arayın: 0552 271 18 06");
+  if(/hello|hi |looking|rent|english|apartment/.test(t))return enStart();
+  if(/sat(mak|ıyorum|acağım)|kiraya ver|değerleme|evimin değeri|evimi|mülkümü|arsamı/.test(t))return ownStart();
+  if(/arsa|tarla|arazi|yatırım|yatirim|imar/.test(t))return landStart();
+  if(/komisyon|hizmet bedeli/.test(t))return say("Hizmet bedelimiz yasal sınırlar içindedir ve işlem öncesi size yazılı olarak bildirilir. Detayları danışmanımız açıklasın mı?",[{l:"Evet, arayın",go:()=>{say("Danışmanımız mesai saatinde sizi arayacak 🙏");q=q.then(()=>notify("h","Komisyon soruluyor","Müşteri hizmet bedeli hakkında bilgi istiyor."))}}]);
+  if(/adres|nerede|konum|saat|açık|pazar/.test(t))return addr();
+  if(/kiralık|kiralik/.test(t))return buyRoom({tip:"kiralik_ariyor"});
+  if(/satılık|satilik|ev arıyorum|daire|villa|ev bak/.test(t))return buyRoom({tip:"satilik_ariyor"});
+  greet();
+}
+
+/* ================= otomasyon simülasyonları ================= */
+function simMatch(){toChat();sep("🔔 OTOMATİK · yeni ilan girildiği anda");
+  say("Merhaba Ayşe Hanım 🌾 Bekleme listenizdeki kriterlere (*villa arsası · Kızılçaşar · 8–15 milyon ₺*) uyan *yeni bir arsamız* portföyümüze girdi:");
+  card("Villa arsası · Kızılçaşar","620 m² · yola cepheli (örnek ilan)","oslEEiXfpSk");
+  say("Henüz başka kimse görmeden yerinde bakmak ister misiniz?",[{l:"📅 Arsayı görmek istiyorum",go:()=>askDay(TYPES.arsa,"Ayşe Demir","Kızılçaşar villa arsası (yeni)")},{l:"Benim için uygun değil",go:()=>say("Teşekkürler, kriterlerinize uygun yenisi çıkınca tekrar yazacağız 🙏")}]);
+  q=q.then(()=>notify("l","Yeni arsa 5 müşteriye eşleştirildi","Kızılçaşar villa arsası, kriterleri uyan bekleme listesindeki müşterilere otomatik gönderildi.","Hızlı satış"))}
+function simReminder(){toChat();const b=bookings.at(-1)||{hasta_adi:"Can Yıldız",tedavi_adi:"Yer gösterme",saat:"15:00",uzman_adi:"Suzan Hanım"};
+  sep("⏰ OTOMATİK · randevudan 1 gün önce");
+  say(`Merhaba ${first(b.hasta_adi)} 🏡 Yarın saat *${b.saat}*'de *${b.tedavi_adi}* randevunuz var (${b.uzman_adi}).\n\nGelebilecek misiniz?`,[
+    {l:"✅ Geleceğim",go:()=>{say("Harika, görüşmek üzere 🙏");q=q.then(()=>notify("b","Randevu teyit edildi",`${esc(b.hasta_adi)} yarınki ${b.saat} randevusunu onayladı.`))}},
+    {l:"❌ Gelemeyeceğim",go:()=>{say("Haber verdiğiniz için teşekkürler 🙏 Randevunuzu iptal ettim. Başka bir gün ayarlayalım mı?",[{l:"📅 Yeni gün",go:()=>askDay(TYPES.gosterim,b.hasta_adi,b.not)}]);
+      q=q.then(()=>notify("b","İptal edilen saat yeniden değerlendirildi",`${esc(b.hasta_adi)} ${b.saat} randevusunu iptal etti. Asistan aynı ilanla ilgilenen bekleme listesindeki müşteriye bu saati teklif etti.`,"Zaman korundu"))}}])}
+function simFollow(){toChat();sep("💬 OTOMATİK · gösterimden 2 saat sonra");
+  say("Merhaba Can Bey 🏡 Bugün İncek'teki villayı gezdiniz. Evi nasıl buldunuz?",[
+    {l:"Çok beğendim, teklif vermek istiyorum",go:()=>{say("Ne güzel! 🎉 Danışmanımız teklif süreci için hemen sizi arayacak. Lütfen ödeme ya da kaparo için ofisimizden başka kimseye işlem yapmayın 🛡️");q=q.then(()=>notify("h","🔥 Sıcak alıcı: teklif vermek istiyor","Can Y. · İncek villa · gösterim sonrası teklif vermek istiyor. Hemen arayın →","Sıcak alıcı"))}},
+    {l:"Beğenmedim, başka seçenek",go:()=>{say("Anlıyorum 🙏 Neyi değiştirelim? (bütçe, bölge, kat, site içi vb.) Yazmanız yeterli; yeni seçenekleri göndereyim.");q=q.then(()=>notify("l","Müşteri kriter güncelliyor","Can Y. gösterilen evi beğenmedi; yeni seçenek bekliyor."))}}])}
+function simRent(){toChat();sep("📄 OTOMATİK · kira kontratı bitimine 60 gün kala");
+  say("Merhaba Zeynep Hanım 🙏 İncek'teki villanızın kira sözleşmesi *60 gün sonra* sona eriyor.\n\nKiracınız devam edecek mi, yoksa yeni kiracı ya da satış seçeneklerini mi konuşalım?",[
+    {l:"Yeni kiracı bulalım",go:()=>{ST.portfoy++;stats();askDay(TYPES.ofis,"Zeynep Aksoy","İncek villa · yeniden kiralama")}},
+    {l:"Satmayı düşünüyorum",go:()=>{ST.portfoy++;stats();askDay(TYPES.degerleme,"Zeynep Aksoy","İncek villa · satış değerlemesi")}},
+    {l:"Kiracım devam ediyor",go:()=>say("Bilgi için teşekkürler 🙂 Kira güncelleme ve sözleşme yenileme konusunda yardım isterseniz buradayız.")}]);
+  q=q.then(()=>notify("l","Kira yenileme hatırlatması gönderildi","Kontratı bitmek üzere olan ev sahiplerine otomatik mesaj gitti.","Tekrar portföy"))}
+function simScreenshot(){toChat();sep("📸 Müşteri gece 23:40'ta ilan ekran görüntüsü gönderdi");
+  q=q.then(()=>{const w=document.createElement("div");w.className="photo-bub";w.innerHTML='<div style="background-image:url(https://unsplash.com/photos/7450hH--84M/download?w=500),linear-gradient(140deg,#1f4a40,#5b4a2c)"></div>';chat.appendChild(w);down()});
+  q=q.then(()=>out("Bu ilan hâlâ duruyor mu?"));
+  say("Ekran görüntüsünü inceledim 🙏 *İncek · villa · 4+1 · bahçeli* ilanımız (örnek). Güncel durumunu danışmanımıza sordum, sabah ilk iş size dönecek.\n\nBu arada yerinde görmek isterseniz şimdiden saat ayarlayabilirim:",[{l:"📅 Gösterim saati seç",go:()=>askDay(TYPES.gosterim,null,"İncek villa 4+1 (ekran görüntüsü)")}]);
+  q=q.then(()=>notify("h","İlan durumu soruluyor","Müşteri İncek villa ilanının ekran görüntüsünü gönderdi; güncel durum bekliyor."))}
+function simIntl(){toChat();q=q.then(()=>out("Hello! I'm looking for a villa to rent in İncek."));q=q.then(()=>enStart())}
+function enDay(d){return new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"})}
+function enStart(){say("Hello and welcome to TİMS Gayrimenkul 🏡 Of course! What's your monthly budget?",["Up to 75,000 ₺","75–120,000 ₺","120,000 ₺+"].map(b=>({l:b,go:()=>{
+  say("May I have your name? I'll pass your request to our agents.");pending=n=>{q=q.then(()=>addLead({musteri_adi:n,tip:"kiralik_ariyor",mulk_turu:"villa",oda:"",bolge:"İncek",butce_veya_beklenti:b,detay:"English-speaking client"}));
+    say(`Thank you, ${first(n)}! 🙏 Would you like to view some apartments in person? Here are our agents' free slots:`,openDays(4).slice(1).map(d=>({l:enDay(d),go:()=>{const f=freeFor(d,TYPES.gosterim).slice(0,4);
+      say(`Available on *${enDay(d)}* 👇`,f.map(x=>({l:`${x.saat} · ${x.st.short}`,go:()=>{const bk={hasta_adi:n,tedavi:"gosterim",tedavi_adi:"Yer gösterme",uzman:x.st.id,uzman_adi:x.st.name,tarih:d,saat:x.saat,sure_dk:60,gun:dayLabel(d),not:"İncek villa kiralık · English"};
+        say(`You're booked ✅\n\n📅 ${enDay(d)} · 🕐 ${x.saat}\n🤝 ${x.st.name}\nWe'll send the meeting point and a reminder the day before.\n\n🛡️ Note: we never ask for deposits or IBAN payments over WhatsApp.`);q=q.then(()=>addBooking(bk,"Yabancı müşteri"))}})))}})))}}})))}
+
+/* ================= giriş ================= */
+const CHIPS=["İncek'te villa arıyorum","Yatırımlık arsa bakıyorum","Arsamı satmak istiyorum","Kaparo nasıl ödeniyor?","Hello, do you speak English?"];
+function renderChips(){document.getElementById("chips").innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join("");document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>submit(b.textContent))}
+function setMode(){document.getElementById("mode").innerHTML=AI?"🧠 <b>Yapay zekâ modu</b> · Dilediğiniz gibi serbestçe yazabilirsiniz.":"🧭 Demo senaryo modu · Butonlarla ilerleyin ya da yazın."}
+function submit(text){text=text.trim();if(!text||busy)return;out(text);document.getElementById("chips").style.display="none";if(AI){trimHistory();sendAI(text)}else scripted(text)}
+document.getElementById("bar").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("inp");submit(i.value);i.value=""});
+(async function init(){
+  document.getElementById("clock").textContent=clockNow();pick(openDays(1)[0]);stats();
+  try{const r=await fetch("/api/demo-chat",{cache:"no-store"});AI=r.ok&&(await r.json()).ai}catch(e){AI=false}
+  setMode();renderChips();
+  if(AI)say("Merhaba, TİMS Gayrimenkul'e hoş geldiniz 🏡\nBen ofisimizin yapay zekâ asistanıyım (Türkçe · English · العربية). Villa, arsa ya da yatırım mı arıyorsunuz, yoksa mülkünüzü satmak mı istiyorsunuz? Yazmanız yeterli.");
+  else greet();
+})();
+</script>
+</body>
+</html>

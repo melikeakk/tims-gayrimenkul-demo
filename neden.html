@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TİMS Gayrimenkul · Bu sistem ofisinize ne kazandırır? (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1915;--cream:#f6f1e8;--sand:#ece2d2;--gold:#bf6f42;--gold2:#eab28d;--muted:#776b5f;--line:#e4d9ca;--wa:#25D366;--green:#0b7a3e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.d{font-family:'DM Serif Display',Georgia,serif}
+header{background:linear-gradient(135deg,#1d1915,#2b2520 55%,#8a5a35);color:#fff;padding:44px 0 120px}
+.crumb{font-size:13.5px;font-weight:700;color:var(--gold2)}
+.crumb a{margin-right:16px}
+h1{font-family:'DM Serif Display',serif;font-weight:600;font-size:clamp(36px,5.4vw,64px);line-height:1.05;letter-spacing:-1px;margin:20px 0 16px;max-width:900px}
+h1 i{color:var(--gold2)}
+header p{color:#d9cdbf;font-size:18px;max-width:720px}
+.kick{font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h2{font-family:'DM Serif Display',serif;font-weight:600;font-size:clamp(32px,4vw,48px);line-height:1;margin:10px 0 10px}
+h2 i{color:var(--gold)}
+.sub{color:var(--muted);font-size:16px;max-width:720px}
+section{padding:70px 0 0}
+.card{background:#fff;border-radius:26px;box-shadow:0 20px 50px rgba(20,17,14,.10);padding:34px;margin-top:-80px;position:relative}
+.pains{display:grid;gap:0;margin-top:20px}
+.pain{display:grid;grid-template-columns:44px 1fr 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.pain .n{font-family:'DM Serif Display',serif;font-size:38px;line-height:.9;color:var(--gold)}
+.pain b{display:block;font-size:16.5px;margin-bottom:3px}
+.pain .now{color:#6b5d4a;font-size:15px}
+.pain .fix{background:#f1fbf5;border-radius:14px;padding:12px 14px;color:#0c4a2e;font-size:15px}
+.pain .fix::before{content:"✓ ";font-weight:800;color:#16a34a}
+.state{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.st{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.st .big{font-family:'DM Serif Display',serif;font-size:52px;line-height:1;font-weight:600}
+.st b{display:block;margin:6px 0 4px}
+.st p{font-size:14.5px;color:var(--muted)}
+.st.bad .big{color:#b45309}
+.st.good .big{color:var(--green)}
+/* hesaplayıcı */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}
+.inputs{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:20px}
+.inputs label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.inputs small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.inp{display:flex;align-items:center;gap:10px}
+.inp input[type=range]{flex:1;accent-color:var(--gold)}
+.inp output,.inp .val{min-width:86px;text-align:right;font-weight:800;font-size:16px}
+.inp input[type=number]{width:120px;font:inherit;font-weight:800;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px}
+.result{background:#2b2520;color:var(--cream);border-radius:24px;padding:30px;display:flex;flex-direction:column;justify-content:center}
+.result .lbl{color:#bfb3a5;font-size:14px}
+.result .total{font-family:'DM Serif Display',serif;font-size:clamp(52px,7vw,78px);line-height:1;color:var(--gold2);font-weight:600;margin:8px 0 18px}
+.result .rows div{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #2a231c;font-size:14.5px;color:#d9cdbf}
+.result .rows b{color:#fff}
+.result .disc{font-size:12px;color:#8d8276;margin-top:14px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.f{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.f .em{font-size:26px}
+.f b{display:block;font-size:16px;margin:8px 0 4px}
+.f p{font-size:14.3px;color:var(--muted)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:14px 22px;border-radius:999px}
+.btn-wa{background:var(--wa);color:#06361d}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.seller{display:flex;align-items:center;gap:16px;background:#2b2520;color:#fff;border-radius:22px;padding:26px;margin-top:40px;flex-wrap:wrap}
+.seller b{font-family:'DM Serif Display',serif;font-size:26px;font-weight:600}
+.seller p{color:#bfb3a5;font-size:14.5px}
+.note{font-size:12.5px;color:var(--muted);margin:34px 0 50px}
+@media (max-width:820px){
+  .pain{grid-template-columns:36px 1fr}
+  .pain .fix{grid-column:2}
+  .state,.feat,.calc{grid-template-columns:1fr}
+  .card{padding:22px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="crumb"><a href="/">← Yeni web sitesi</a><a href="/whatsapp">WhatsApp asistanını deneyin →</a></div>
+    <h1>Bir mesaja geç dönülen her gün, <i>bir portföy rakibe gidiyor.</i></h1>
+    <p>TİMS Gayrimenkul müşterilerinin samimiyet ve dürüstlükle andığı bir ofis: Google'da 4.9 puan. Bu sayfa, o güveni daha fazla talebe, portföye ve işleme nasıl çevirebileceğinizi anlatıyor.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <span class="kick">Bir emlak ofisinin her gün yaşadığı 6 şey</span>
+    <h2>Bunlar size tanıdık geliyor mu?</h2>
+    <div class="pains">
+      <div class="pain"><span class="n">1</span><div><b>Gösterimdeyken gelen mesajlar</b><span class="now">Siz müşteriye ev gezdirirken 3 kişi "bu ilan duruyor mu?" diye yazıyor; akşam dönüldüğünde ikisi başka ofisle görüşmüş oluyor.</span></div><div class="fix">Asistan anında cevap verir, talebi kaydeder, gösterim saatini danışmanın takviminden ayarlar.</div></div>
+      <div class="pain"><span class="n">2</span><div><b>Evini satmak isteyen mülk sahibi</b><span class="now">İnternette "İncek arsa" ya da "İncek villa" diye arayan mülk sahibi ve yatırımcı, sitesi olan zincir ofislere gidiyor. Portföy kaçıyor.</span></div><div class="fix">Sitede "Ücretsiz değerleme" butonu; mülk sahibi bilgilerini yazar, değerleme randevusu anında oluşur, size "PORTFÖY" olarak düşer.</div></div>
+      <div class="pain"><span class="n">3</span><div><b>Talepler kâğıtta ya da hafızada</b><span class="now">"Kızılçaşar'da 600 m² villa arsası, 10 milyon" diyen yatırımcı 2 ay sonra unutulmuş oluyor.</span></div><div class="fix">Her talep listeye (ve Google Sheets'e) kaydedilir. Uygun arsa ya da ilan girince bekleyen müşterilere otomatik haber gider.</div></div>
+      <div class="pain"><span class="n">4</span><div><b>Gelmeyen müşteri, boşa giden gösterim</b><span class="now">Mülk sahibiyle randevu ayarlanmış, müşteri haber vermeden gelmiyor.</span></div><div class="fix">1 gün önce otomatik hatırlatma; gelemeyecek müşteri tek tuşla iptal eder, saat başka alıcıya açılır.</div></div>
+      <div class="pain"><span class="n">5</span><div><b>Gösterimden sonra takip edilemeyen alıcı</b><span class="now">"Düşüneceğim" diyen müşteriye dönmek unutuluyor; sıcak alıcı soğuyor.</span></div><div class="fix">Gösterimden 2 saat sonra "Evi nasıl buldunuz?" mesajı. Teklif vermek isteyen "sıcak alıcı" olarak size bildirilir.</div></div>
+      <div class="pain"><span class="n">6</span><div><b>Kaparo dolandırıcılığı korkusu</b><span class="now">Ofis adına sahte ilan ve sahte IBAN mesajları müşterinin güvenini zedeliyor.</span></div><div class="fix">Asistan her randevuda "WhatsApp'tan kaparo/IBAN istemeyiz" uyarısı yapar; güven sizin markanızla birlikte büyür.</div></div>
+    </div>
+  </div>
+
+  <section>
+    <span class="kick">Bugünkü durumunuz</span>
+    <h2>Güçlü bir itibar, <i>dijitalde görünmeyen bir ofis.</i></h2>
+    <div class="state">
+      <div class="st good"><div class="big">4.9 ★</div><b>Google puanınız</b><p>Müşterileriniz özellikle arsa ve yatırım yönlendirmelerinizi övüyor; bu, yeni yatırımcı için en güçlü sebep.</p></div>
+      <div class="st bad"><div class="big">Yok</div><b>Kendi web siteniz</b><p>Aramalarımızda ofisinize ait bir web sitesi bulamadık. İlanlarınız platformlarda dağınık; markanız tek bir yerde görünmüyor.</p></div>
+      <div class="st bad"><div class="big">İnsan</div><b>Talep ve randevu süreci</b><p>Her mesaj ve gösterim birinin elle cevaplamasına bağlı. Yoğun günlerde talep kaçabiliyor.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kick">Kendi rakamlarınızla hesaplayın</span>
+    <h2>Bu sistem size yılda <i>ne kazandırır?</i></h2>
+    <p class="sub">Değerleri ofisinizin gerçek rakamlarına göre değiştirin. Başlangıç değerleri sadece örnektir.</p>
+    <div class="calc">
+      <div class="inputs">
+        <div><label>Bir işlemden ortalama hizmet bedeli (₺)</label><div class="inp"><input type="number" id="avg" value="120000" min="5000" step="5000"></div><small>Satış ve kiralama işlemlerinden elinize geçen ortalama tutar.</small></div>
+        <div><label>Ayda geç cevap / mesai dışı nedeniyle kaçan talep</label><div class="inp"><input type="range" id="lost" min="0" max="40" value="8"><span class="val" id="lostV"></span></div><small>Asistanın bunların %70'ini yakaladığını varsayıyoruz.</small></div>
+        <div><label>Yakalanan talepten işleme dönüşme oranı (%)</label><div class="inp"><input type="range" id="conv" min="1" max="20" value="5"><span class="val" id="convV"></span></div><small>Ofisinizin talep → işlem oranı.</small></div>
+        <div><label>Siteden gelen ek portföy (ayda)</label><div class="inp"><input type="range" id="port" min="0" max="10" value="1"><span class="val" id="portV"></span></div><small>"Ücretsiz değerleme" ile gelen yeni mülk sahibi. Yarısının işleme döndüğünü varsayıyoruz.</small></div>
+      </div>
+      <div class="result">
+        <span class="lbl">Tahmini yıllık ek hizmet bedeli</span>
+        <div class="total" id="total">₺0</div>
+        <div class="rows">
+          <div><span>Kaçmayan talepler</span><b id="r1"></b></div>
+          <div><span>Yeni portföylerden</span><b id="r2"></b></div>
+          <div><span>Yılda ek işlem sayısı</span><b id="r3"></b></div>
+        </div>
+        <p class="disc">Bu bir tahmindir; sonuç girdiğiniz rakamlara göre değişir ve garanti edilmez.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kick">Pakette neler var?</span>
+    <h2>Site + WhatsApp asistanı + <i>otomasyonlar.</i></h2>
+    <div class="feat">
+      <div class="f"><span class="em">🌐</span><b>Fotoğraflı web sitesi</b><p>Arama kutusu, ilan platformu linkleri, arsa &amp; yatırım bölümü, mülk sahibi bölümü, bölgeler, Google puanı. Her buton WhatsApp'ınıza gider.</p></div>
+      <div class="f"><span class="em">🤖</span><b>WhatsApp yapay zekâ asistanı</b><p>Aynı numaranızda 7/24. Talebi anlar, kaydeder, gösterim/değerleme randevusunu takvime yazar.</p></div>
+      <div class="f"><span class="em">📋</span><b>Talep listesi</b><p>Her müşteri kriterleriyle kayıtlı; Google Sheets'e de aktarılabilir.</p></div>
+      <div class="f"><span class="em">🔔</span><b>Yeni ilan eşleşmesi</b><p>Uygun ilan girince bekleyen müşterilere otomatik haber.</p></div>
+      <div class="f"><span class="em">⏰</span><b>Hatırlatma + takip</b><p>Gösterim öncesi hatırlatma, sonrası "evi nasıl buldunuz?" ve sıcak alıcı bildirimi.</p></div>
+      <div class="f"><span class="em">📄</span><b>Kira yenileme hatırlatması</b><p>Kontratı bitmek üzere olan ev sahiplerine mesaj; tekrar portföy fırsatı.</p></div>
+    </div>
+    <div class="cta"><a href="/whatsapp" class="btn btn-wa">WhatsApp asistanını deneyin →</a><a href="/" class="btn btn-ink">Yeni web sitesini görün</a></div>
+  </section>
+
+  <div class="seller">
+    <div style="flex:1;min-width:240px"><b>Hazırlayan: Melike</b><p>Kurulumu sizin numaranız, takvimleriniz ve ilan linklerinizle yapıyorum; ofisinize gelip 10 dakikada gösterebilirim.</p></div>
+    <a class="btn btn-wa" id="sellerWa" href="#" style="display:none">WhatsApp'tan yazın</a>
+  </div>
+  <p class="note">Bu sayfa TİMS Gayrimenkul yönetimine sunulmak üzere hazırlanmıştır; arama motorlarında görünmez. "Bugünkü durumunuz" bölümü 1 Aralık 2026'da herkese açık kaynaklarda yaptığımız aramaya dayanır.</p>
+</div>
+<script>
+const SATICI_WA = "";  // kendi numaran, örn. "905xxxxxxxxx"
+if(SATICI_WA){const a=document.getElementById("sellerWa");a.href=`https://wa.me/${SATICI_WA}?text=${encodeURIComponent("Merhaba Melike Hanım, TİMS Gayrimenkul demosunu inceledim.")}`;a.style.display="inline-flex"}
+const tl=n=>"₺"+Math.round(n).toLocaleString("tr-TR");
+function calc(){
+  const avg=+document.getElementById("avg").value||0, lost=+document.getElementById("lost").value, conv=+document.getElementById("conv").value/100, port=+document.getElementById("port").value;
+  document.getElementById("lostV").textContent=lost+" / ay";document.getElementById("convV").textContent="%"+Math.round(conv*100);document.getElementById("portV").textContent=port+" / ay";
+  const deals1=lost*12*0.7*conv, deals2=port*12*0.5;
+  document.getElementById("r1").textContent=tl(deals1*avg);document.getElementById("r2").textContent=tl(deals2*avg);
+  document.getElementById("r3").textContent=(deals1+deals2).toLocaleString("tr-TR",{maximumFractionDigits:1})+" işlem";
+  document.getElementById("total").textContent=tl((deals1+deals2)*avg);
+}
+["avg","lost","conv","port"].forEach(id=>document.getElementById(id).addEventListener("input",calc));calc();
+</script>
+</body>
+</html>
